@@ -16,6 +16,7 @@
         justify-content: center;
         position: relative;
         overflow: hidden;
+        padding-bottom: 7rem; /* lifts the content above true center */
       }
 
       .pills-top, .pills-bottom { display: contents; }
@@ -215,7 +216,7 @@
     @media (min-width: 1000px) {
       footer {
         position: absolute;
-        bottom: 0.9rem;
+        bottom: 1.75rem;
         left: 50%;
         transform: translateX(-50%);
         width: calc(100% - 2rem);
