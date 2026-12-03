@@ -9,7 +9,7 @@
     }
 
     /* ── DESKTOP ── */
-    @media (min-width: 601px) {
+    @media (min-width: 1000px) {
       body {
         display: flex;
         align-items: center;
@@ -33,15 +33,17 @@
       }
       .pill img { height: 28px; width: auto; display: block; }
 
-      .p1 { top: 8%;     left: 18%;  }
-      .p2 { top: 3%;     right: 12%; }
-      .p3 { top: 18%;    left: 5%;   }
-      .p4 { top: 22%;    right: 4%;  }
-      .p5 { top: 44%;    left: 3%;   }
-      .p6 { top: 58%;    right: 6%;  }
-      .p7 { bottom: 18%; left: 10%;  }
-      .p8 { bottom: 8%;  right: 18%; }
-      .p9 { bottom: 5%;  left: 38%;  }
+      /* Glyph pills stay in the left and right margins so the text can sit dead center */
+      .p1 { top: 7%;     left: 9%;   }
+      .p3 { top: 27%;    left: 3%;   }
+      .p5 { top: 47%;    left: 8%;   }
+      .p7 { bottom: 24%; left: 3%;   }
+      .p9 { bottom: 7%;  left: 8%;   }
+
+      .p2 { top: 5%;     right: 7%;  }
+      .p4 { top: 26%;    right: 3%;  }
+      .p6 { top: 50%;    right: 8%;  }
+      .p8 { bottom: 12%; right: 4%;  }
 
       a {
       margin-right: 0.5rem;
@@ -49,8 +51,8 @@
       }
     }
 
-    /* ── MOBILE ── */
-    @media (max-width: 600px) {
+    /* ── MOBILE / TABLET ── */
+    @media (max-width: 999px) {
       body {
         display: flex;
         flex-direction: column;
@@ -102,7 +104,7 @@
       opacity: 0.7;
     }
 
-    a {
+    a{
       font-family: 'EB Garamond', serif;
       font-size: clamp(0.85rem, 1.8vw, 1rem);
       letter-spacing: 0.12em;
@@ -115,3 +117,114 @@
       margin-left: 0.5rem;
     }
     a:hover { opacity: 0.5; }
+
+    p.links{
+      font-family: 'EB Garamond', serif;
+      font-size: clamp(0.85rem, 1.8vw, 1rem);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #1a1a1a;
+      text-decoration: none;
+    }
+
+    /* ── Links inside a sentence (keeps normal case, no spacing) ── */
+    a.inline-link {
+      font-size: inherit;
+      letter-spacing: normal;
+      text-transform: none;
+      margin: 0;
+      padding-bottom: 0;
+    }
+
+    /* ── Keep the title and sentence centered ── */
+    h1 { margin-left: auto; margin-right: auto; }
+    .coming-soon { max-width: 40rem; margin-left: auto; margin-right: auto; }
+
+    /* ── "Get started" jiggle button ── */
+    .get-started-wrap {
+      margin: 0 0 2.75rem;
+    }
+
+    a.get-started {
+      --tilt: 0deg;
+      display: inline-block;
+      background: #1a1a1a;
+      color: #f0e822;
+      border: 1.5px solid #1a1a1a;
+      border-radius: 999px;
+      padding: 1rem 2rem;
+      margin: 0;
+      font-size: clamp(1.1rem, 2.6vw, 1.4rem);
+      font-style: italic;
+      letter-spacing: 0.02em;
+      text-transform: none;
+      /* box-shadow: 5px 5px 0 #f0e822, 5px 5px 0 1.5px #1a1a1a; */
+      transform: rotate(var(--tilt));
+      transform-origin: 50% 60%;
+      animation: jiggle 2.6s ease-in-out 1s infinite;
+    }
+
+    a.get-started:hover {
+      opacity: 1;
+      background: #f0e822;
+      color: #1a1a1a;
+      animation-play-state: paused;
+    }
+
+    @keyframes jiggle {
+      0%, 55%, 100% { transform: rotate(var(--tilt)) scale(1); }
+      60% { transform: rotate(calc(var(--tilt) - 5deg)) scale(1.07); }
+      65% { transform: rotate(calc(var(--tilt) + 5deg)) scale(1.07); }
+      71% { transform: rotate(calc(var(--tilt) - 4deg)) scale(1.05); }
+      77% { transform: rotate(calc(var(--tilt) + 3deg)) scale(1.03); }
+      84% { transform: rotate(calc(var(--tilt) - 1.5deg)) scale(1.01); }
+    }
+
+    @media (max-width: 600px) {
+      a.get-started {
+        padding: 0.8rem 1.4rem;
+        font-size: 1.05rem;
+        max-width: 17rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      a.get-started { animation: none; }
+    }
+
+
+    /* ── Footer ── */
+    footer {
+      font-size: 0.75rem;
+      line-height: 1.5;
+      opacity: 0.65;
+      max-width: 44rem;
+      padding: 0 1rem;
+      text-align: center;
+    }
+
+    footer a {
+      font-size: inherit;
+      letter-spacing: normal;
+      text-transform: none;
+      margin: 0;
+      padding-bottom: 0;
+    }
+
+    /* Desktop: pin to the bottom of the window */
+    @media (min-width: 1000px) {
+      footer {
+        position: absolute;
+        bottom: 0.9rem;
+        left: 50%;
+        transform: translateX(-50%);
+        width: calc(100% - 2rem);
+      }
+    }
+
+    /* Mobile/tablet: footer sits last, at the bottom, with the rest staying centered */
+    @media (max-width: 999px) {
+      .pills-top { margin-top: auto; }
+      .pills-bottom { margin-bottom: auto; }
+      footer { margin-bottom: 0.5rem; }
+    }
